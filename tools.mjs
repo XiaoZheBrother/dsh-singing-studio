@@ -1,0 +1,18 @@
+import {spawn} from 'node:child_process'
+import {readFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+const str={type:'string',required:true},num={type:'number',required:true}
+export const specs=[
+ ['catalog','查看本机已注册的歌曲、音色、混音预设和最近任务。',{}],
+ ['preview','选择歌曲、音色、混音预设与原曲起止秒数，生成可听的试唱版本。',{song:str,voice:str,preset:str,start:num,end:num}],
+ ['full','使用已选定的已完成试听任务制作整首。自动沿用音色、导唱、伴奏和混音。',{preview:str}],
+ ['status','读取任务进度、失败原因或本机成品路径。',{job:str}],
+ ['resume','从最后一个完整分段继续中断或失败的任务。',{job:str}]
+]
+export function invoke(config,op,args){
+ const {python}=JSON.parse(readFileSync(config,'utf8'))
+ return new Promise((resolve,reject)=>{
+ const p=spawn(python,[fileURLToPath(new URL('./control.py',import.meta.url)),config,op],{windowsHide:true,stdio:['pipe','pipe','pipe']})
+ let out='',err='';p.stdout.on('data',v=>out+=v);p.stderr.on('data',v=>err+=v);p.on('error',reject);p.on('close',code=>{try{if(code)throw Error(err.trim());resolve(JSON.parse(out))}catch(e){reject(e)}});p.stdin.on('error',reject);p.stdin.end(JSON.stringify(args))
+ })
+}
