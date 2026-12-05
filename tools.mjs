@@ -5,6 +5,7 @@ const str={type:'string',required:true},num={type:'number',required:true}
 export const specs=[
  ['catalog','查看本机已注册的歌曲、音色、混音预设和最近任务。',{}],
  ['preview','选择歌曲、音色、混音预设与原曲起止秒数，生成可听的试唱版本。',{song:str,voice:str,preset:str,start:num,end:num}],
+ ['repair','对已登记的同时间轴干声执行局部替换。自动避开持续发声的接缝，找不到可靠边界就返回待试听。',{take:str,start:num,end:num}],
  ['full','使用已选定的已完成试听任务制作整首。自动沿用音色、导唱、伴奏和混音。',{preview:str}],
  ['status','读取任务进度、失败原因或本机成品路径。',{job:str}],
  ['resume','从最后一个完整分段继续中断或失败的任务。',{job:str}]

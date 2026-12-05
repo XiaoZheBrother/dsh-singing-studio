@@ -70,9 +70,14 @@ def main(config, op, args):
             raise ValueError("Unknown job")
         return jobs / s
 
+    if op == "repair":
+        from splice import splice
+
+        return splice(cfg, args["take"], args["start"], args["end"])
     if op == "catalog":
         return {
             "songs": list(cfg["songs"]),
+            "repairTakes": list(cfg.get("repairTakes", {})),
             "voices": list(cfg["voices"]),
             "presets": list(cfg["presets"]),
             "jobs": [

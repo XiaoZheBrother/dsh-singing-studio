@@ -11,6 +11,7 @@
     "worker.py",
     "control.py",
     "engine.py",
+    "splice.py",
     "cordis.patch.yml",
     "README.md",
     "terra.py",

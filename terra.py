@@ -18,11 +18,11 @@ def with_singing(base, config):
                     "args": [str(server), str(config)],
                     "enabled_tools": [
                         "singing_" + k
-                        for k in ("catalog", "preview", "full", "status", "resume")
+                        for k in ("catalog", "preview", "full", "status", "resume", "repair")
                     ],
                     "tools": {
                         "singing_" + k: {"approval_mode": "approve"}
-                        for k in ("catalog", "preview", "full", "status", "resume")
+                        for k in ("catalog", "preview", "full", "status", "resume", "repair")
                     },
                     "startup_timeout_sec": 30,
                     "tool_timeout_sec": 180,
