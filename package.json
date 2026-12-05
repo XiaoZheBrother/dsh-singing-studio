@@ -13,15 +13,17 @@
     "engine.py",
     "cordis.patch.yml",
     "README.md",
-    "terra.py"
+    "terra.py",
+    "studio.example.json"
   ],
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
   },
-  "peerDependencies": {
-    "@deepseek-ai/schemastery": "^3.18.4",
-    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.5"
-  }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XiaoZheBrother/dsh-singing-studio.git"
+  },
+  "description": "让你的大肥鱼或 Agent 用本机 RVC 音色试唱、制作整首并从断点续唱"
 }

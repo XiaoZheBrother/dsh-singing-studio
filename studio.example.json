@@ -1,0 +1,31 @@
+{
+  "python": "D:/Singing/.venv/Scripts/python.exe",
+  "pythonPaths": [],
+  "storage": "D:/Singing/tasks",
+  "songs": {
+    "demo": {
+      "guide": "D:/Singing/songs/demo/lead.wav",
+      "backing": "D:/Singing/songs/demo/piano.wav",
+      "sections": "D:/Singing/songs/demo/sections.json"
+    }
+  },
+  "voices": {
+    "myVoice": {
+      "applio": "D:/Singing/Applio",
+      "config": "D:/Singing/voice/config.json",
+      "checkpoint": "D:/Singing/voice/voice.pth",
+      "embedder": "D:/Singing/contentvec",
+      "bank": [
+        "D:/Singing/voice/0.feat.npy"
+      ]
+    }
+  },
+  "presets": {
+    "light": {
+      "dry": 0.55,
+      "bed": 0.45,
+      "wet": 0.76,
+      "master": 1.2
+    }
+  }
+}
