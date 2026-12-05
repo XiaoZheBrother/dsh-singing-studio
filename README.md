@@ -21,7 +21,7 @@ git clone https://github.com/IAHispano/Applio.git
 git -C Applio checkout 264342672625f4fe4249e2f4d1c5c3a613a932a5
 py -3.11 -m venv .venv
 $py = ".venv/Scripts/python.exe"
-& $py -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+& $py -m pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 & $py -m pip install transformers==4.41.2 numpy==2.2.6 scipy==1.16.2 soundfile==0.13.1 praat-parselmouth==0.4.7 filelock psutil
 & $py -c "import torch; print(torch.cuda.is_available())"
 ```
