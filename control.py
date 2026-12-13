@@ -17,10 +17,13 @@ def key(d):
 
 
 def read(p):
-    return json.loads(p.read_text("utf8"))
+    return json.loads(p.read_text("utf-8-sig"))
 
 
 def main(config, op, args):
+    required = {"repair_sheet": {"sheet"}, "repair": {"take","start","end"}}
+    if op in required and (not isinstance(args,dict) or set(args)!=required[op]):
+        raise ValueError("Unexpected repair arguments")
     cfg = read(config)
     root = Path(cfg["storage"])
     env = dict(
@@ -70,16 +73,21 @@ def main(config, op, args):
             raise ValueError("Unknown job")
         return jobs / s
 
+    if op == "repair_sheet":
+        from splice import repair
+
+        return repair(cfg, args["sheet"], sheet=True)
     if op == "repair":
         from splice import splice
 
         return splice(cfg, args["take"], args["start"], args["end"])
     if op == "catalog":
         return {
-            "songs": list(cfg["songs"]),
+            "songs": list(cfg.get("songs", {})),
+            "repairSheets": list(cfg.get("repairSheets", {})),
             "repairTakes": list(cfg.get("repairTakes", {})),
-            "voices": list(cfg["voices"]),
-            "presets": list(cfg["presets"]),
+            "voices": list(cfg.get("voices", {})),
+            "presets": list(cfg.get("presets", {})),
             "jobs": [
                 x.name
                 for x in sorted(

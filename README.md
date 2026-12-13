@@ -85,3 +85,12 @@ codex mcp list
 在本机 studio.json 的 repairTakes 下登记一个名称，填写 originalDry（整首单声道干声路径）、candidateDry（修订片段干声路径）和 offsetSeconds（片段起点在整曲中的秒数）。两轨须预先对齐并使用相同采样率。通过 singing_catalog 查看已登记的片段。调用 singing_repair 时传入 take 名称和整曲时间 start、end。
 
 工具会从指定区间向两端寻找可交叉淡化的位置，两端最多各搜索两秒。只有两轨都很安静或波形足够接近才拼接。成功后返回实际替换区间和一份新的整首干声，可沿用原伴奏混音。返回 needs_review 时请试听接缝或准备更长的修订片段。
+
+### 同一首多处修音
+
+在本地配置的 `repairSheets` 登记一份修音单，示例见 [studio.example.json](studio.example.json)。`singing_catalog` 显示名称，DSH 和 Terra 都调用 `singing_repair_sheet` 并传入 `{"sheet":"first-verse"}`。只能使用已登记的文件。工具负责把同一时间轴的候选片段接回去，修订的唱法和音高仍由你在准备候选时决定。
+
+- `patches` 按整曲时间排列，每行填写 take、start 和 end。各 take 共用同一份 originalDry，offsetSeconds 为候选在整曲中的起点。已听过且希望保留入声时，才对该行开启 `retainEntrance`，这会在原入声后用 190 毫秒过渡到新唱法。另一侧仍须通过接缝检查。
+- 只需整首干声时可省略 mix。加入 mix 时，originalMix 和 backing 为同长度的 44.1 kHz 双声道 WAV，干声是同长度单声道。每个 take 还要登记从该偏移开始的单声道 guide，留出足够的前后余量。工具复用原混音预设，衔接区域向外保留 160 毫秒并用 40 毫秒交叉淡化。
+- 如果实际替换范围相交、混响余量不足、输出会削波或缺少安全接缝，整单返回 `needs_review`，不交付半成品。确认顺序与授权范围，补足余量后再试。
+- 成功返回 `rendered`、每处边界、实际采样范围、输出和回执路径。原文件保留。相同输入会校验后复用结果。选定版本前请听修订段和两侧相邻乐句。
