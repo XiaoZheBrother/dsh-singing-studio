@@ -1,6 +1,6 @@
 {
   "name": "dsh-singing-studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "main": "index.js",
@@ -14,6 +14,7 @@
     "splice.py",
     "cordis.patch.yml",
     "README.md",
+    "docs/setup.md",
     "terra.py",
     "studio.example.json"
   ],
