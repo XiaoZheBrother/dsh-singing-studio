@@ -44,7 +44,7 @@ $py = ".venv/Scripts/python.exe"
 
 也可以用 `mix` 与 `vocals` 两个字段替代 `backing`。两轨须同声道布局、同采样率、样本对齐，插件通过相减取得伴奏。首次使用建议单独听导唱和伴奏，确认两轨对齐。
 
-## 从 DSH 或 Terra 调用
+## 从 DSH 或 Codex 调用
 
 **DSH** 安装后在当前 profile 的插件配置中启用 `dsh-singing-studio`，把 `configPath` 指向你的 studio.json。也可以在该 profile 的 cordis.patch.yml 中合并以下配置，再重新加载该 profile。
 
@@ -55,7 +55,7 @@ $py = ".venv/Scripts/python.exe"
     configPath: D:/Singing/studio.json
 ```
 
-**Terra / Codex** 使用同一个 studio.json。可在独立目录解开发行包，也可复用 DSH 安装目录中的 mcp.mjs。下面以独立目录为例：
+**Codex** 通过 MCP 调用插件。要接续 DSH 里的任务，请指向同一份 `studio.json`。可以复用 DSH 安装目录中的 `mcp.mjs`，也可以像下面这样把发行包解压到独立目录。
 
 ```powershell
 New-Item -ItemType Directory -Force D:/Singing/plugin | Out-Null
@@ -64,7 +64,7 @@ codex mcp add singing-studio -- node D:/Singing/plugin/package/mcp.mjs D:/Singin
 codex mcp list
 ```
 
-在新会话里让她“列一下我能唱哪些歌”。自建 TerraTask 宿主也可用 terra.py 的 with_singing(base, config) 注册同一组工具。
+在新会话里让她“列一下我能唱哪些歌”。如果已有自建的 `TerraTask` 宿主，也可用 `terra.py` 中的 `with_singing(base, config)` 注册同一组工具。
 
 | 你想做什么 | 工具和示例参数 |
 | --- | --- |
@@ -84,7 +84,7 @@ codex mcp list
 
 ### 同一首多处修音
 
-在本地配置的 `repairSheets` 登记一份修音单，示例见 [studio.example.json](../studio.example.json)。`singing_catalog` 显示名称，DSH 和 Terra 都调用 `singing_repair_sheet` 并传入 `{"sheet":"first-verse"}`。只能使用已登记的文件。工具负责把同一时间轴的候选片段接回去，修订的唱法和音高仍由你在准备候选时决定。
+在本地配置的 `repairSheets` 登记一份修音单，示例见 [studio.example.json](../studio.example.json)。`singing_catalog` 显示名称，DSH 和 Codex 都调用 `singing_repair_sheet` 并传入 `{"sheet":"first-verse"}`。只能使用已登记的文件。工具负责把同一时间轴的候选片段接回去，修订的唱法和音高仍由你在准备候选时决定。
 
 - `patches` 按整曲时间排列，每行填写 take、start 和 end。各 take 共用同一份 originalDry，offsetSeconds 为候选在整曲中的起点。已听过且希望保留入声时，才对该行开启 `retainEntrance`，这会在原入声后用 190 毫秒过渡到新唱法。另一侧仍须通过接缝检查。
 - 只需整首干声时可省略 mix。加入 mix 时，originalMix 和 backing 为同长度的 44.1 kHz 双声道 WAV，干声是同长度单声道。每个 take 还要登记从该偏移开始的单声道 guide，留出足够的前后余量。工具复用原混音预设，衔接区域向外保留 160 毫秒并用 40 毫秒交叉淡化。

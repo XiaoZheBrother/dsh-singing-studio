@@ -2,6 +2,7 @@
   "name": "dsh-singing-studio",
   "version": "0.2.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "main": "index.js",
   "files": [
@@ -14,6 +15,7 @@
     "splice.py",
     "cordis.patch.yml",
     "README.md",
+    "LICENSE",
     "docs/setup.md",
     "terra.py",
     "studio.example.json"

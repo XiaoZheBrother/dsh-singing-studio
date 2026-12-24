@@ -1,6 +1,6 @@
 # 大肥鱼翻唱工作室
 
-让大肥鱼或你的 Agent 用自己的 RVC 音色唱歌。先试听一句，选好音色和混音，再用同一套设置唱整首。DSH 和 Terra 可以接着同一个任务做。
+让大肥鱼或你的 Agent 用自己的 RVC 音色唱歌。先试听一句，选好音色和混音，再用同一套设置唱整首。DSH 和 Codex 共用同一份配置和任务目录，就能接续同一个任务。
 
 [下载 v0.2.0](https://github.com/XiaoZheBrother/dsh-singing-studio/releases/tag/v0.2.0) · [安装与接入](docs/setup.md) · [配置示例](studio.example.json) · [局部修音](docs/setup.md#局部修音)
 
@@ -8,9 +8,9 @@
 
 - **音色**需要 RVC v2 权重、训练配置、ContentVec 和原始特征。仅有 `.pth` 和 `.index` 还不够。
 - **歌曲**需要从同一时刻开始的主唱干声与伴奏，采样率为 44.1 kHz。先分离叠唱和和声。
-- **环境**已验证 Windows、NVIDIA CUDA、Python 3.11 和 Node.js 22。按[安装指南](docs/setup.md)配置 `studio.json`，在 DSH 启用或接入 Terra。
+- **环境**已验证 Windows、NVIDIA CUDA、Python 3.11 和 Node.js 22。按[安装指南](docs/setup.md)配置 `studio.json`，在 DSH 中启用插件，或通过 MCP 接入 Codex。
 
-只使用已获授权的素材。音色、歌曲、模型和任务文件都留在本机，不随发行包分发。
+插件代码采用 [MIT 许可证](LICENSE)。请自备已获授权的素材。音色、歌曲、模型和任务文件都留在本机，不随发行包分发。
 
 ## 试听到成曲
 
