@@ -4,12 +4,10 @@
 
 已验证的环境为 Windows、NVIDIA CUDA 显卡、Python 3.11 和 Node.js 22。音色训练、主唱与和声分离应在导入前完成。
 
-1. 在 PowerShell 下载发行包。在自己的 DSH profile 安装时沿用原来的 DSH_HOME。
+1. 在 PowerShell 执行以下命令。在自己的 DSH profile 安装时沿用原来的 DSH_HOME。
 
 ```powershell
-$pkg = "$env:TEMP/dsh-singing-studio-0.2.0.tgz"
-curl.exe -fL https://github.com/XiaoZheBrother/dsh-singing-studio/releases/download/v0.2.0/dsh-singing-studio-0.2.0.tgz -o $pkg
-dsh plugin --profile web add "$pkg"
+dsh plugin --profile web add "@xiaozhebrother/dsh-singing-studio@0.2.1"
 ```
 
 2. 准备推理环境。已有兼容环境可以复用。以下命令在 D:/Singing 中执行，使用通过试听的后端版本。
@@ -55,12 +53,12 @@ $py = ".venv/Scripts/python.exe"
     configPath: D:/Singing/studio.json
 ```
 
-**Codex** 通过 MCP 调用插件。要接续 DSH 里的任务，请指向同一份 `studio.json`。可以复用 DSH 安装目录中的 `mcp.mjs`，也可以像下面这样把发行包解压到独立目录。
+**Codex** 通过 MCP 调用插件。要接续 DSH 里的任务，请指向同一份 `studio.json`。可以复用 DSH 安装目录中的 `mcp.mjs`，也可以像下面这样安装到独立目录。
 
 ```powershell
 New-Item -ItemType Directory -Force D:/Singing/plugin | Out-Null
-tar -xzf $pkg -C D:/Singing/plugin
-codex mcp add singing-studio -- node D:/Singing/plugin/package/mcp.mjs D:/Singing/studio.json
+npm install --prefix D:/Singing/plugin "@xiaozhebrother/dsh-singing-studio@0.2.1"
+codex mcp add singing-studio -- node D:/Singing/plugin/node_modules/@xiaozhebrother/dsh-singing-studio/mcp.mjs D:/Singing/studio.json
 codex mcp list
 ```
 

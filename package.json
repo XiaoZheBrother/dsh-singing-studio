@@ -1,7 +1,6 @@
 {
-  "name": "dsh-singing-studio",
-  "version": "0.2.0",
-  "private": true,
+  "name": "@xiaozhebrother/dsh-singing-studio",
+  "version": "0.2.1",
   "license": "MIT",
   "type": "module",
   "main": "index.js",
@@ -29,5 +28,16 @@
     "type": "git",
     "url": "git+https://github.com/XiaoZheBrother/dsh-singing-studio.git"
   },
-  "description": "让你的大肥鱼或 Agent 用本机 RVC 音色试唱、制作整首并从断点续唱"
+  "description": "让你的大肥鱼或 Agent 用本机 RVC 音色试唱、制作整首并从断点续唱",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "rvc"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  }
 }

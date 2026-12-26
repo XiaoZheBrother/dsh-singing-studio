@@ -2,7 +2,13 @@
 
 让大肥鱼或你的 Agent 用自己的 RVC 音色唱歌。先试听一句，选好音色和混音，再用同一套设置唱整首。DSH 和 Codex 共用同一份配置和任务目录，就能接续同一个任务。
 
-[下载 v0.2.0](https://github.com/XiaoZheBrother/dsh-singing-studio/releases/tag/v0.2.0) · [安装与接入](docs/setup.md) · [配置示例](studio.example.json) · [局部修音](docs/setup.md#局部修音)
+[npm 0.2.1](https://www.npmjs.com/package/@xiaozhebrother/dsh-singing-studio) · [安装与接入](docs/setup.md) · [配置示例](studio.example.json) · [局部修音](docs/setup.md#局部修音)
+
+> 从旧版迁移时，先等任务结束，停用并移除同一 profile 中的无作用域旧包。沿用原来的 `DSH_HOME` 和数据目录，避免重复加载。
+
+```powershell
+dsh plugin --profile web add "@xiaozhebrother/dsh-singing-studio@0.2.1"
+```
 
 ## 准备素材
 
